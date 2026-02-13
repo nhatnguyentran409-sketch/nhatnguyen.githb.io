@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-agree {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .btn-agree:hover {
+            background: #ff3355;
+            transform: scale(1.1);
+        }
+
+        .btn-disagree {
+            background: #6c757d;
+            color: white;
+            position: relative;
+            pointer-events: none; /* Không cho ấn vào */
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .hidden-content {
+            display: none;
+            margin-top: 2rem;
+            animation: fadeIn 1s ease;
+        }
+
+        .hidden-content.show {
+            display: block;
+        }
+
+        .valentine-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .letter {
+            background: #fff5f5;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #ff4d6d;
+            margin-top: 1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Falling hearts animation */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff4d6d;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>Do you wanna be my partner? ❤️</h1>
+        
+        <div class="buttons">
+            <button class="btn btn-agree" onclick="showContent()">Agree</button>
+            <button class="btn btn-disagree" id="disagreeBtn" onmouseover="moveButton()">Disagree</button>
+        </div>
+
+        <div class="hidden-content" id="hiddenContent">
+            <!-- Thay link ảnh của bạn vào đây -->
+            <img src="https://via.placeholder.com/400x300/ff4d6d/ffffff?text=Happy+Valentine" 
+                 alt="Valentine" 
+                 class="valentine-image" 
+                 id="valentineImage">
+            
+            <div class="letter" id="loveLetter">
+                <!-- Nội dung thư của bạn sẽ được thay thế bằng JavaScript -->
+                <p id="letterContent"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tạo trái tim rơi
+        function createHeart() {
+            const hearts = document.getElementById('hearts');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            hearts.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Di chuyển nút Disagree khi hover
+        function moveButton() {
+            const btn = document.getElementById('disagreeBtn');
+            const maxX = window.innerWidth - btn.offsetWidth - 100;
+            const maxY = window.innerHeight - btn.offsetHeight - 100;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.zIndex = '1000';
+        }
+
+        // Hiển thị nội dung khi nhấn Agree
+        function showContent() {
+            const content = document.getElementById('hiddenContent');
+            content.classList.add('show');
+            
+            // Thay đổi ảnh (thay link ảnh của bạn vào đây)
+            document.getElementById('valentineImage').src = 'https://i.imgur.com/YOUR_IMAGE.jpg'; // Thay link ảnh của bạn
+            
+            // Nội dung thư của bạn
+            const letterText = `Gửi người yêu dấu,
+
+            Nhân ngày Valentine, anh/chị muốn nói với em/anh rằng...
+            
+            (Viết nội dung thư của bạn ở đây)
+            
+            Yêu em/anh nhiều! ❤️
+            
+            Valentine vui vẻ!`;
+            
+            document.getElementById('letterContent').innerHTML = letterText.replace(/\n/g, '<br>');
+            
+            // Ẩn nút Disagree sau khi đã chọn Agree
+            document.getElementById('disagreeBtn').style.display = 'none';
+        }
+
+        // Ngăn không cho click vào nút Disagree ngay cả khi đã di chuyển
+        document.getElementById('disagreeBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        });
+    </script>
+</body>
+</html>
